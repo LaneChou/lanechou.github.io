@@ -1,0 +1,52 @@
+.mobilePredict{display:none;color:var(--blue);font-weight:520;font-size:14px}
+#links a{white-space:nowrap}
+@media(max-width:860px){#menu{margin-right:0}}
+@media(max-width:375px){.top{gap:10px}.top .brand{gap:6px}.mobilePredict{white-space:nowrap}}
+#xpFromResult[hidden]{display:none!important}
+#xpFromResult{margin-top:22px;font-size:15px}
+#predict{border-top:1px solid var(--line);padding-block:clamp(44px,6vw,84px) clamp(72px,8vw,116px)}
+.demoControls{display:grid;grid-template-columns:max-content max-content minmax(175px,1fr) max-content;gap:clamp(16px,2vw,30px);margin:36px 0}
+.demoControls>*,.demoImage,.demoOutput{min-width:0}
+.demoControls span,.demoTitle span,#xpTimes,#xpNote,#xpAnswer span{font-size:14px;color:#59677c;line-height:1.55}
+.demoControls .tabs,.demoControls select{margin:8px 0 0;height:44px}
+.demoControls select{display:block;width:100%;font:inherit;font-size:14px;padding:0 14px;color:#182843;border:1px solid #d6e0ec;border-radius:14px;background:white;text-overflow:ellipsis}
+.demoControls select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.demoCard{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(260px,1fr);gap:clamp(24px,4vw,60px);color:#162746;border:1px solid #e7effa;border-radius:28px;padding:clamp(24px,3.5vw,54px);background:linear-gradient(142deg,#f2f7fe,#eaf3ff 80%,#e5efff)}
+.demoTitle{display:flex;gap:6px;justify-content:space-between;align-items:center;font-size:clamp(15px,1.35vw,19px)}
+#xpMaps{width:100%;aspect-ratio:4.375;margin:24px 0 10px;background:url(examples.png) center top/100% 900% no-repeat}
+#xpTimes{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:2.85714%;font-size:clamp(11px,1.2vw,14px)}
+.demoOutput{display:flex;flex-direction:column}
+#xpAnswer{flex:1;display:flex;align-items:center;justify-content:space-between;gap:16px}
+#xpAnswer span,#xpAnswer strong{display:block}
+#xpAnswer strong{font-size:clamp(36px,3.6vw,54px);color:#0864db;letter-spacing:-.03em;line-height:1.25;margin-top:6px}
+#xpAnswer div:not(:only-child) strong{font-size:clamp(28px,2.65vw,40px)}
+#xpNote{margin-top:18px}
+@media(max-width:1120px){
+ .demoControls{grid-template-columns:1.5fr 1fr}
+ .demoControls .tabs{width:100%}
+ .demoControls .tabs button{flex:1}
+}
+@media(max-width:860px){
+ .demoCard{grid-template-columns:100%;gap:24px}
+ .demoOutput{padding-top:20px;border-top:1px solid #d8e3f2}
+ #xpAnswer{margin-top:18px;justify-content:flex-start;gap:18%}
+ #xpAnswer>div{display:flex;gap:16px;align-items:center}
+ #xpAnswer strong{margin:0}
+}
+@media(max-width:670px){
+ .mobilePredict{display:block}.open #links a[href="#predict"]{display:none}
+ .demoControls{grid-template-columns:1fr 1fr;gap:14px 10px;margin:24px 0}
+ .demoControls>:first-child,.demoControls label{grid-column:1/-1}
+ .demoControls label{grid-row:3}
+ .demoControls .tabs button{font-size:13px;padding:0 4px;min-width:0;white-space:nowrap}
+ .demoControls select{padding:0 9px;font-size:13px}
+ .demoControls .tabs,.demoControls select{margin-top:4px}
+ .demoCard{padding:18px;border-radius:20px}
+ #xpMaps{margin:18px 0 8px}
+ #xpTimes{font-size:clamp(9px,2.6vw,12px)}
+ #xpAnswer{gap:14%;flex-wrap:wrap}
+ #xpAnswer>div{gap:9px}
+ #xpAnswer div:not(:only-child) strong{font-size:23px}
+ #xpAnswer strong{font-size:32px}
+ .demoTitle,.demoTitle span,.demoControls span,#xpNote,#xpAnswer span{font-size:13px}
+}

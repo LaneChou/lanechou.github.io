@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="DiffEEG 通过频谱头皮图、因果 Transformer 和联合流匹配预测脑电状态。探索 SEED、DEAP 与 SEED-VIG 的预测示例和实验结果。">
+<link rel="canonical" href="https://lanechou.github.io/DiffEEG/">
+<title>DiffEEG · 脑电情绪识别与警觉性估计</title>
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="preload" as="image" href="assets/scalp.png">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/demo.css">
+<link rel="stylesheet" href="assets/story.css">
+<script defer src="assets/story.js"></script>
+<script defer src="assets/app.js"></script>
+<script defer src="assets/demo.js"></script>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+  <symbol id="max" viewBox="0 0 24 24"><path d="M5 10V5h5m4 0h5v5m0 4v5h-5m-4 0H5v-5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="swap" viewBox="0 0 24 24"><path d="m7 8-4 4 4 4m10-8 4 4-4 4"/></symbol>
+</svg>
+<a class="skip" href="#results" data-en="Skip to results">跳至实验结果</a>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#intro" aria-label="DiffEEG"><img src="assets/mark.svg" width="38" height="38" alt=""><span>DiffEEG</span></a>
+    <nav id="links" aria-label="Navigation">
+      <a href="#architecture" data-en="Architecture">架构</a>
+      <a href="#maps" data-en="Scalp maps">频谱头皮图</a>
+      <a href="#distill" data-en="Pretraining">预训练</a>
+      <a href="#flow" data-en="Joint Flow">联合生成</a>
+      <a href="#predict" data-en="Examples">预测示例</a>
+      <a href="#results" data-en="Results">实验结果</a>
+    </nav>
+    <a class="mobilePredict" href="#predict" data-en="Examples">预测示例</a>
+    <button id="language" type="button" aria-label="View in English">EN</button>
+    <button id="menu" type="button" aria-controls="links" aria-expanded="false" aria-label="菜单"><i></i><i></i></button>
+  </div>
+</header>
+<main>
+<section class="story">
+<article class="scene" id="intro">
+ <div class="wrap duo">
+  <div class="copy hero">
+   <h1><span>DiffEEG</span></h1>
+   <p class="tag" data-en="Generative modeling for EEG">脑电与脑状态的生成式建模</p>
+   <nav class="dots" aria-label="Chapters"><a href="#intro" aria-label="DiffEEG" aria-current="step"></a><a href="#architecture" aria-label="Architecture"></a><a href="#maps" aria-label="64 × 64"></a><a href="#distill" aria-label="DINO + iBOT"></a><a href="#flow" aria-label="Joint Flow"></a></nav>
+  </div>
+  <div class="slot" aria-hidden="true"></div>
+ </div>
+ <a class="more" href="#architecture" aria-label="Architecture"><svg><use href="#down"/></svg></a>
+</article>
+<article class="scene" id="architecture" aria-label="DiffEEG">
+ <div class="wrap netstage">
+  <div class="slot" aria-hidden="true"></div>
+ </div>
+</article>
+<article class="scene" id="maps">
+ <div class="wrap duo">
+  <div class="copy">
+    <span class="eyebrow">79 × 64 × 64</span>
+    <h2 data-en="Spectral scalp maps">频谱头皮图</h2>
+    <p data-en="The model computes a power spectrum for each electrode from two seconds of EEG. At a given frequency, the electrode values are interpolated over a 64 × 64 scalp grid. Stacking the 79 maps from 1 to 40 Hz gives one input frame.">取 2 秒原始脑电，计算每个电极的功率谱。在同一频率上，将各电极的功率按头皮位置插值成 64 × 64 的图像。把 1 至 40 Hz 的 79 张图按频率堆叠，得到一帧模型输入。</p>
+    <div class="frequencyPicker" id="spectrumPicker">
+     <div class="freqRow"><label for="exactHz" data-en="Frequency">频率</label><output id="hzReadout" for="exactHz">16 Hz</output></div>
+     <input id="exactHz" type="range" min="1" max="40" step="0.5" value="16">
+     <div class="freqRow hzLimits"><span>1 Hz</span><span>40 Hz</span></div>
+    </div>
+  </div>
+  <div class="slot" aria-hidden="true"></div>
+ </div>
+</article>
+<article class="scene" id="distill">
+ <div class="wrap duo reverse">
+  <div class="copy">
+   <span class="eyebrow">DINO &nbsp;+&nbsp; iBOT</span>
+   <h2 data-en="Self-supervised ViT pretraining">视觉 Transformer<br>自监督预训练</h2>
+   <p id="trainingText"></p>
+   <div class="tabs" id="objectives" role="group" aria-label="Learning objective">
+    <button aria-pressed="true" data-en="Whole map">整图自蒸馏</button><button data-en="Masked patches">掩码图块</button>
+   </div>
+   <small id="exampleText"></small>
+  </div>
+  <div class="slot" aria-hidden="true"></div>
+ </div>
+</article>
+<article class="scene" id="flow">
+ <div class="wrap duo">
+  <div class="copy">
+   <span class="eyebrow">Joint Flow Matching</span>
+   <h2 data-en="State and task flows">脑状态流与任务流</h2>
+   <p data-en="On SEED-VIG, the model uses signals from 0–8 s to forecast four EEG states for 8–16 s. Each prediction informs the next. At the 8 s mark, the task flow uses these forecasts to estimate the fraction of the first eight seconds spent with eyes closed.">以 SEED-VIG 为例，模型读取第 0 至 8 秒的电生理信号，依次预测第 8 至 16 秒的四个脑电状态。每个预测都参与下一步推断。模型在第 8 秒就能利用这组预测，估计前 8 秒内的闭眼时间占比。</p>
+   <a class="action storyExample" href="#predict" id="toExample"><span data-en="View this prediction">查看这个样本的预测</span><svg aria-hidden="true"><use href="#right"/></svg></a>
+  </div>
+  <div class="slot" aria-hidden="true"></div>
+ </div>
+</article>
+<div id="stage">
+ <div class="motion">
+  <div id="deck" class="pane">
+   <div class="planes" id="planes" aria-hidden="true"></div>
+   <div class="deckFoot"><b>16 Hz</b><i></i><span>64 × 64</span><i></i><span>SEED-VIG</span></div>
+  </div>
+  <div id="blueprint" class="pane" inert><div id="blueprintBase"></div><div id="compactArch"></div><div id="stillDeck"></div></div>
+  <div id="bands" class="pane" inert>
+    <div id="spectrumProcess" class="glass"></div>
+    <div class="deckFoot"><span>SEED-VIG</span><i></i><span data-en="17 EEG channels">17 通道脑电</span><i></i><span>2 s</span></div>
+  </div>
+  <div id="views" class="pane" inert>
+   <div class="glass viewglass">
+    <div class="glassTitle"><b id="learnTitle"></b><span>16 Hz</span></div>
+    <div class="compare">
+     <div><div class="raster" id="teacherMap"></div><b data-en="Teacher">教师网络</b></div>
+     <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M43 24H5m10-10L5 24l10 10" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+     <div><div class="raster" id="studentMap"></div><b data-en="Student">学生网络</b></div>
+    </div>
+   </div>
+   <div class="deckFoot"><span>ViT-S/8</span><i></i><span>8 × 8</span><i></i><span>ViT-M/8</span></div>
+  </div>
+  <div id="future" class="pane" inert>
+   <div class="glass futureDemo" id="forecastDemo"></div>
+   <div class="deckFoot"><span>ViT-S/8</span><i></i><span>SEED-VIG</span><i></i><span data-en="64 Flow draws">64 次 Flow 采样</span></div>
+  </div>
+ </div>
+</div>
+</section>
+<section id="transfer" class="wrap section">
+ <div class="headcopy">
+  <span class="eyebrow">DINO &nbsp;+&nbsp; iBOT</span>
+  <h2 data-en="Cross-dataset pretraining">跨数据集预训练</h2>
+  <p data-en="We bring laboratory and portable EEG onto one frequency grid. A vision Transformer learns spatial features from individual maps. The temporal model then learns to predict the next state from ordered recordings.">实验室脑电帽与便携设备的电极布局各不相同。用共同的头皮坐标和频率网格表示脑电后，视觉 Transformer 可以从不同数据源学习空间特征。时序模型再按采集顺序读取这些特征，学习预测下一段脑电。</p>
+ </div>
+ <div class="numbers">
+  <div><strong>11</strong><span data-en="EEG sources">脑电数据源</span></div>
+  <div><strong>564,874</strong><span data-en="Two-second segments">两秒脑电片段</span></div>
+  <div><strong>313.82 <em>h</em></strong><span data-en="Recorded EEG">脑电总时长</span></div>
+ </div>
+ <small class="note" data-en="467,971 training segments and 96,903 validation segments. The spatial and temporal stages use unlabeled EEG, including recordings from the downstream datasets.">467,971 个训练片段，96,903 个验证片段。空间与时序预训练使用无标签脑电，包含下游数据集的脑电记录。</small>
+
+</section>
+<section id="predict" class="wrap section" aria-labelledby="predictTitle">
+ <div class="headcopy">
+  <span class="eyebrow">DiffEEG-AR</span>
+  <h2 id="predictTitle" data-en="Example predictions">预测示例</h2>
+  <p data-en="Select a recording example, the input signals and a model. Each prediction comes from a trained model evaluated on a held-out participant or recording.">选择样本、输入信号和模型，查看训练好的模型在留出被试或记录上的预测。</p>
+ </div>
+ <div class="demoControls">
+  <div><span id="datasetLabel" data-en="Dataset">数据集</span>
+   <div id="xpDataset" class="tabs" role="group" aria-labelledby="datasetLabel"><button>SEED</button><button>DEAP</button><button>SEED-VIG</button></div>
+  </div>
+  <div><span id="sizeLabel" data-en="Model">模型</span>
+   <div id="xpSize" class="tabs" role="group" aria-labelledby="sizeLabel"><button>ViT-S/8</button><button>ViT-M/8</button></div>
+  </div>
+  <label><span data-en="Input signals">输入信号</span><select id="xpArm"></select></label>
+  <div><span id="sampleLabel" data-en="Example">示例</span>
+   <div id="xpSample" class="tabs" role="group" aria-labelledby="sampleLabel"><button>01</button><button>02</button><button>03</button></div>
+  </div>
+ </div>
+ <div class="demoCard">
+  <div class="demoImage">
+   <div class="demoTitle"><b id="xpContext"></b><span>16 Hz</span></div>
+   <div id="xpMaps" role="img"></div>
+   <div id="xpTimes" aria-hidden="true"></div>
+  </div>
+  <div class="demoOutput">
+   <div class="demoTitle"><b data-en="Prediction">预测结果</b><span id="xpModel"></span></div>
+   <div id="xpAnswer" role="status" aria-atomic="true"></div>
+  </div>
+ </div>
+ <div id="xpNote"></div>
+</section>
+
+<section class="mist">
+ <div id="results" class="wrap section">
+  <div class="headcopy">
+   <span class="eyebrow" id="evaluationKind"></span>
+   <h2 data-en="Results by dataset">各数据集实验结果</h2>
+   <p data-en="Choose a task and switch between ViT-S/8 and ViT-M/8. Each uses its own pretrained causal Transformer. The two models use the same signals, data splits and downstream training settings.">选择任务后，可切换 ViT-S/8 和 ViT-M/8。每种空间编码器配套训练一个因果 Transformer。两套模型在同一任务上使用相同的输入信号、数据划分和下游训练设置。</p>
+  </div>
+  <div class="tabs primary" id="tasks" role="group" aria-label="Experiment"></div>
+  <div id="readout" aria-live="polite">
+   <div class="dataset">
+    <div class="metric"><strong id="big"></strong><h3 id="target"></h3><small id="protocol"></small><div id="backbone" class="tabs" role="group" aria-label="Spatial encoder" hidden><button>ViT-S/8</button><button>ViT-M/8</button></div></div>
+    <div id="resultChart"></div>
+   </div>
+   <p class="inference" id="find"></p>
+   <small class="note" id="which"></small>
+   <a id="xpFromResult" href="#predict" class="action"><span data-en="View example predictions">查看预测示例</span><svg aria-hidden="true"><use href="#right"/></svg></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="wrap"><a href="#intro" class="brand"><img src="assets/mark.svg" width="31" height="31" alt="">DiffEEG</a>
+<a href="#intro" class="action"><span data-en="Back to top">返回顶部</span><svg><use href="#down"/></svg></a></footer>
+
+<noscript>请启用 JavaScript 查看交互数据。 Enable JavaScript to explore the model outputs.</noscript>
+</body>
+</html>
