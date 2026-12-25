@@ -313,6 +313,14 @@ html:has(dialog[open]){overflow:hidden}
 #backbone[hidden]{display:none}
 #backbone{margin:20px 0 0;font-variant-numeric:tabular-nums}
 #backbone button{padding:0 clamp(7px,.83vw,14px);white-space:nowrap}
+#backbone:has(button:nth-child(3)){width:100%;max-width:350px}
+#backbone:has(button:nth-child(3)) button{padding:0 3px;flex:1 1 auto;font-size:clamp(11px,1.14vw,14px)}
+@media(max-width:860px){#backbone:has(button:nth-child(3)) button{font-size:clamp(11px,3.3vw,14px)}}
+@media(min-width:861px) and (max-width:970px){
+ html[lang=en] #predict .xpRun{display:grid;grid-template-columns:auto auto auto 1fr;gap:5px}
+ html[lang=en] #predict #xpSlider{grid-column:1/-1;grid-row:1;width:100%;margin:0}
+ html[lang=en] #predict #xpRun{justify-self:end;min-width:0;font-size:13px;padding-inline:9px}
+}
 @media(max-width:1060px){#backbone button{padding:0 7px;font-size:13px}}
 @media(max-width:360px){#backbone button{padding:0 6px;font-size:12px}}
 #models{row-gap:40px}

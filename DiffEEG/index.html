@@ -9,12 +9,12 @@
 <title>DiffEEG · 脑电情绪识别与警觉性估计</title>
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
 <link rel="preload" as="image" href="assets/scalp.png">
-<link rel="stylesheet" href="assets/style.css?v=20261225b">
-<link rel="stylesheet" href="assets/demo.css?v=20261225b">
-<link rel="stylesheet" href="assets/story.css?v=20261225b">
-<script defer src="assets/story.js?v=20261225b"></script>
-<script defer src="assets/app.js?v=20261225b"></script>
-<script defer src="assets/demo.js?v=20261225b"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261225c">
+<link rel="stylesheet" href="assets/demo.css?v=20261225c">
+<link rel="stylesheet" href="assets/story.css?v=20261225c">
+<script defer src="assets/story.js?v=20261225c"></script>
+<script defer src="assets/app.js?v=20261225c"></script>
+<script defer src="assets/demo.js?v=20261225c"></script>
 </head>
 <body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -194,7 +194,7 @@
   <div class="headcopy">
    <span class="eyebrow" id="evaluationKind"></span>
    <h2 data-en="Results by dataset">各数据集实验结果</h2>
-   <p data-en="Downstream tasks show the best full-fold LOSO results for each input configuration using joint Flow. Select ViT-S/8 or ViT-M/8 to see the matched encoder comparison used in the prediction explorer.">下游任务按输入配置展示联合 Flow 的单模型最佳 LOSO 全折结果。切换至 ViT-S/8 或 ViT-M/8，可查看预测示例对应的编码器对照结果。</p>
+   <p data-en="The best joint Flow results use ViT-S/8 with task-specific downstream improvements. The original ViT-S/8 and ViT-M/8 models use matched downstream settings and provide the example predictions.">联合 Flow 的最佳成绩来自 ViT-S/8，沿用原有预训练权重，分别优化各任务的下游模型。原版 ViT-S/8 和 ViT-M/8 使用相同的下游设置，供比较编码器规格，也用于页面上的预测示例。</p>
   </div>
   <div class="tabs primary" id="tasks" role="group" aria-label="Experiment"></div>
   <div id="readout" aria-live="polite">
