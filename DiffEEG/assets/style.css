@@ -1,5 +1,6 @@
 @font-face{font-family:Mi;src:local('MiSans VF'),local('MiSans'),local('MiSans Regular');font-weight:100 900;font-display:swap}
-:root{--paper:#fff;--ink:#141518;--muted:#656872;--blue:#0864db;--line:rgba(19,45,77,.12);--nav:68px;--ease:cubic-bezier(.2,.7,.18,1);--radius:3.8cqw;--point:48%;font-family:Mi,'PingFang SC','Microsoft YaHei UI','Noto Sans SC','Segoe UI',Arial,sans-serif;color:var(--ink);font-synthesis:style;font-variant-numeric:tabular-nums;background:var(--paper);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-padding-top:var(--nav);scroll-behavior:smooth}
+:root{--paper:#fff;--ink:#141518;--muted:#656872;--blue:#0864db;--line:rgba(19,45,77,.12);--nav:68px;--ease:cubic-bezier(.2,.7,.18,1);--radius:3.8cqw;--point:48%;font-family:Mi,'PingFang SC','Microsoft YaHei UI','Noto Sans SC','Segoe UI',Arial,sans-serif;color:var(--ink);font-synthesis:style;font-variant-numeric:tabular-nums;background:var(--paper);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth}
+.scene,.section{scroll-margin-top:var(--nav)}
 *{box-sizing:border-box}body,h1,h2,h3,p,figure,ul{margin:0}body{overflow-x:clip}button,input,a,summary{font:inherit;-webkit-tap-highlight-color:transparent}
 a{color:inherit;text-decoration:none}a,button,summary{cursor:pointer;touch-action:manipulation}
 button{padding:0;border:0;background:none;color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #0d76fa;outline-offset:4px}
@@ -311,6 +312,8 @@ html:has(dialog[open]){overflow:hidden}
 
 #backbone[hidden]{display:none}
 #backbone{margin:20px 0 0;font-variant-numeric:tabular-nums}
-#backbone button{padding:0 14px}
+#backbone button{padding:0 clamp(7px,.83vw,14px);white-space:nowrap}
+@media(max-width:1060px){#backbone button{padding:0 7px;font-size:13px}}
+@media(max-width:360px){#backbone button{padding:0 6px;font-size:12px}}
 #models{row-gap:40px}
 @media(max-width:600px){#backbone{margin-top:13px}}

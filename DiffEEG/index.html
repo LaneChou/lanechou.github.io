@@ -9,12 +9,12 @@
 <title>DiffEEG · 脑电情绪识别与警觉性估计</title>
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
 <link rel="preload" as="image" href="assets/scalp.png">
-<link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/demo.css">
-<link rel="stylesheet" href="assets/story.css">
-<script defer src="assets/story.js"></script>
-<script defer src="assets/app.js"></script>
-<script defer src="assets/demo.js"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261225b">
+<link rel="stylesheet" href="assets/demo.css?v=20261225b">
+<link rel="stylesheet" href="assets/story.css?v=20261225b">
+<script defer src="assets/story.js?v=20261225b"></script>
+<script defer src="assets/app.js?v=20261225b"></script>
+<script defer src="assets/demo.js?v=20261225b"></script>
 </head>
 <body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -143,43 +143,58 @@
 
 </section>
 <section id="predict" class="wrap section" aria-labelledby="predictTitle">
- <div class="headcopy">
-  <span class="eyebrow">DiffEEG-AR</span>
-  <h2 id="predictTitle" data-en="Example predictions">预测示例</h2>
-  <p data-en="Select a recording example, the input signals and a model. Each prediction comes from a trained model evaluated on a held-out participant or recording.">选择样本、输入信号和模型，查看训练好的模型在留出被试或记录上的预测。</p>
+ <div class="xpHead">
+  <div><span class="eyebrow">DiffEEG-AR</span><h2 id="predictTitle" data-en="Model predictions">模型预测</h2></div>
+  <div class="xpMode"><i></i><span id="engine" role="status" data-en="Saved predictions">已保存的预测</span></div>
  </div>
- <div class="demoControls">
-  <div><span id="datasetLabel" data-en="Dataset">数据集</span>
-   <div id="xpDataset" class="tabs" role="group" aria-labelledby="datasetLabel"><button>SEED</button><button>DEAP</button><button>SEED-VIG</button></div>
+ <div id="explorer" hidden>
+  <div class="xpSetup">
+   <div class="xpSet"><span id="datasetLabel" data-en="Dataset">数据集</span>
+    <div id="xpDataset" class="xpSwitch tabs" role="group" aria-labelledby="datasetLabel"><button data-value="seed">SEED</button><button data-value="deap">DEAP</button><button data-value="vig">SEED-VIG</button></div>
+   </div>
+   <div class="xpSet"><span id="sizeLabel" data-en="Model">模型</span>
+    <div id="xpSize" class="xpSwitch tabs" role="group" aria-labelledby="sizeLabel"><button data-value="S">ViT-S/8</button><button data-value="M">ViT-M/8</button></div>
+   </div>
+   <label class="xpSet"><span data-en="Input signals">输入信号</span><select id="xpArm"></select></label>
+   <label class="xpSet"><span id="groupLabel"></span><select id="xpGroup"></select></label>
+   <label class="xpSet" id="sessionSet"><span data-en="Session">场次</span><select id="xpSession"></select></label>
   </div>
-  <div><span id="sizeLabel" data-en="Model">模型</span>
-   <div id="xpSize" class="tabs" role="group" aria-labelledby="sizeLabel"><button>ViT-S/8</button><button>ViT-M/8</button></div>
+  <div class="xpPanel">
+   <div class="xpStudy glass">
+    <div class="xpTitle glassTitle"><h3 id="xpContext"></h3><select id="xpBand" aria-label="Hz"></select></div>
+    <div id="xpMaps"></div>
+    <div class="xpScale"><span id="xpChannels"></span><span><span id="xpScaleLo"></span><i></i><span id="xpScaleHi"></span></span></div>
+    <div class="xpTimeline">
+     <div class="xpTitle"><div id="xpLegend"></div><span id="xpCounter"></span></div>
+     <div id="xpTrack"><canvas id="xpPlot" aria-hidden="true"></canvas><output id="xpTip" hidden></output></div>
+     <div class="xpEdges"><span></span><span></span></div>
+    </div>
+    <div class="xpRun">
+     <button id="xpPrevious"><svg aria-hidden="true"><use href="#right"/></svg></button>
+     <label class="xpJump"><span id="sampleLabel"></span><input id="xpRow" type="number" min="1" step="1" inputmode="numeric" autocomplete="off"></label>
+     <button id="xpNext"><svg aria-hidden="true"><use href="#right"/></svg></button>
+     <input id="xpSlider" type="range" min="1" step="1">
+     <button id="xpRun" type="button"></button>
+    </div>
+   </div>
+   <div class="xpResult" id="xpResult">
+    <div class="xpTitle"><h3 id="xpTask"></h3><label class="xpShow"><input id="xpShow" type="checkbox" checked><span data-en="Show labels">显示真值</span></label></div>
+    <div id="xpAnswer" aria-live="polite" aria-atomic="true"></div>
+    <div id="xpLocalMetric"></div>
+    <div id="xpExtra"></div>
+    <div id="xpOrigin" role="status"></div>
+   </div>
   </div>
-  <label><span data-en="Input signals">输入信号</span><select id="xpArm"></select></label>
-  <div><span id="sampleLabel" data-en="Example">示例</span>
-   <div id="xpSample" class="tabs" role="group" aria-labelledby="sampleLabel"><button>01</button><button>02</button><button>03</button></div>
-  </div>
+  <div class="xpUnder"><span id="xpSource"></span><div><button id="xpShare"></button></div></div>
+  <details class="xpDetails"><summary data-en="Inputs, labels and inference">输入、标签与推理方式</summary><p id="xpDescription"></p><p id="xpMethod"></p></details>
  </div>
- <div class="demoCard">
-  <div class="demoImage">
-   <div class="demoTitle"><b id="xpContext"></b><span>16 Hz</span></div>
-   <div id="xpMaps" role="img"></div>
-   <div id="xpTimes" aria-hidden="true"></div>
-  </div>
-  <div class="demoOutput">
-   <div class="demoTitle"><b data-en="Prediction">预测结果</b><span id="xpModel"></span></div>
-   <div id="xpAnswer" role="status" aria-atomic="true"></div>
-  </div>
- </div>
- <div id="xpNote"></div>
 </section>
-
 <section class="mist">
  <div id="results" class="wrap section">
   <div class="headcopy">
    <span class="eyebrow" id="evaluationKind"></span>
    <h2 data-en="Results by dataset">各数据集实验结果</h2>
-   <p data-en="Choose a task and switch between ViT-S/8 and ViT-M/8. Each uses its own pretrained causal Transformer. The two models use the same signals, data splits and downstream training settings.">选择任务后，可切换 ViT-S/8 和 ViT-M/8。每种空间编码器配套训练一个因果 Transformer。两套模型在同一任务上使用相同的输入信号、数据划分和下游训练设置。</p>
+   <p data-en="Downstream tasks show the best full-fold LOSO results for each input configuration using joint Flow. Select ViT-S/8 or ViT-M/8 to see the matched encoder comparison used in the prediction explorer.">下游任务按输入配置展示联合 Flow 的单模型最佳 LOSO 全折结果。切换至 ViT-S/8 或 ViT-M/8，可查看预测示例对应的编码器对照结果。</p>
   </div>
   <div class="tabs primary" id="tasks" role="group" aria-label="Experiment"></div>
   <div id="readout" aria-live="polite">

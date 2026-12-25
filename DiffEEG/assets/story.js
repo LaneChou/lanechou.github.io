@@ -255,6 +255,7 @@ window.DiffStory=({D,$,$$,say,marks,surface,smooth,bound})=>{
   }
  }
  function language(){
+  for(const deck of [moving,still])$('.flyHead span',deck[8]).textContent=say('任务','Task');
   architecture();compact();spectrum();flow();
  }
  return {static:staticMode,progress,language,remeasure,smallMotion};
