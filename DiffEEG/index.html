@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="assets/demo.css?v=20261225c">
 <link rel="stylesheet" href="assets/story.css?v=20261225c">
 <script defer src="assets/story.js?v=20261225c"></script>
-<script defer src="assets/app.js?v=20261225c"></script>
+<script defer src="assets/app.js?v=20261225d"></script>
 <script defer src="assets/demo.js?v=20261225c"></script>
 </head>
 <body>
@@ -192,19 +192,19 @@
 <section class="mist">
  <div id="results" class="wrap section">
   <div class="headcopy">
-   <span class="eyebrow" id="evaluationKind"></span>
+   <span class="eyebrow">DiffEEG · ViT-S/8 · LOSO</span>
    <h2 data-en="Results by dataset">各数据集实验结果</h2>
-   <p data-en="The best joint Flow results use ViT-S/8 with task-specific downstream improvements. The original ViT-S/8 and ViT-M/8 models use matched downstream settings and provide the example predictions.">联合 Flow 的最佳成绩来自 ViT-S/8，沿用原有预训练权重，分别优化各任务的下游模型。原版 ViT-S/8 和 ViT-M/8 使用相同的下游设置，供比较编码器规格，也用于页面上的预测示例。</p>
+   <p id="bestSummary"></p>
   </div>
   <div class="tabs primary" id="tasks" role="group" aria-label="Experiment"></div>
   <div id="readout" aria-live="polite">
    <div class="dataset">
-    <div class="metric"><strong id="big"></strong><h3 id="target"></h3><small id="protocol"></small><div id="backbone" class="tabs" role="group" aria-label="Spatial encoder" hidden><button>ViT-S/8</button><button>ViT-M/8</button></div></div>
+    <div class="metric"><strong id="big"></strong><h3 id="target"></h3><small id="protocol"></small></div>
     <div id="resultChart"></div>
    </div>
    <p class="inference" id="find"></p>
    <small class="note" id="which"></small>
-   <a id="xpFromResult" href="#predict" class="action"><span data-en="View example predictions">查看预测示例</span><svg aria-hidden="true"><use href="#right"/></svg></a>
+   <a id="xpFromResult" href="#predict" class="action" hidden><span data-en="View example predictions">查看预测示例</span><svg aria-hidden="true"><use href="#right"/></svg></a>
   </div>
  </div>
 </section>
